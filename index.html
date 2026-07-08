@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meri Jaanu 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  :root {
+    --blush: #ffe3e8;
+    --rose: #ff6f91;
+    --deep-rose: #c9184a;
+    --plum: #6b1e3c;
+    --cream: #fff7f2;
+    --gold: #ffb703;
+  }
+
+  body {
+    min-height: 100vh;
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(135deg, #ffdde1, #ff9a9e, #fecfef, #ffc3a0);
+    background-size: 400% 400%;
+    animation: bgMove 14s ease infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    padding: 20px;
+    position: relative;
+  }
+
+  /* soft ambient hearts drifting in the background */
+  .bg-heart {
+    position: fixed;
+    top: 100%;
+    font-size: 22px;
+    opacity: 0.35;
+    pointer-events: none;
+    animation: driftUp linear infinite;
+    z-index: 0;
+  }
+
+  @keyframes driftUp {
+    to { top: -10%; transform: translateX(20px) rotate(20deg); }
+  }
+
+  @keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.68);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 28px;
+    padding: 40px 28px;
+    max-width: 480px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 45px rgba(201, 24, 74, 0.25);
+    position: relative;
+    z-index: 2;
+  }
+
+  .eyebrow {
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--deep-rose);
+    font-weight: 600;
+    opacity: 0.75;
+    margin-bottom: 6px;
+  }
+
+  h1 {
+    font-family: 'Dancing Script', cursive;
+    color: var(--deep-rose);
+    font-size: 42px;
+    margin-bottom: 22px;
+    font-weight: 700;
+    text-shadow: 1px 1px 3px rgba(255,255,255,0.7);
+    line-height: 1.2;
+  }
+
+  .message {
+    display: none;
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--plum);
+    margin: 18px 0 30px 0;
+    animation: fadeIn 1.2s ease forwards;
+    font-weight: 600;
+    text-align: left;
+    background: rgba(255,255,255,0.5);
+    padding: 18px 20px;
+    border-radius: 18px;
+    border-left: 4px solid var(--rose);
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  #openBtn {
+    background: linear-gradient(45deg, var(--rose), var(--deep-rose));
+    color: white;
+    border: none;
+    padding: 16px 38px;
+    font-size: 17px;
+    font-family: 'Quicksand', sans-serif;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 0 0 0 rgba(255, 111, 145, 0.7);
+    transition: transform 0.2s;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    animation: pulse 1.6s infinite;
+  }
+
+  #openBtn:hover { transform: scale(1.05); }
+  #openBtn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+  @keyframes pulse {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 111, 145, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 16px rgba(255, 111, 145, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 111, 145, 0); }
+  }
+
+  .buttons {
+    display: none;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+    margin-top: 15px;
+  }
+
+  .btn {
+    border: none;
+    padding: 13px 22px;
+    font-size: 15px;
+    font-family: 'Quicksand', sans-serif;
+    border-radius: 50px;
+    cursor: pointer;
+    color: white;
+    font-weight: 700;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+    transition: all 0.2s ease;
+  }
+
+  .btn:hover { transform: translateY(-3px); box-shadow: 0 12px 20px rgba(0,0,0,0.15); }
+  .btn:active { transform: scale(0.92); }
+  .btn:focus-visible { outline: 3px solid var(--plum); outline-offset: 2px; }
+
+  .choco { background: linear-gradient(45deg, #7b4b27, #5a3418); }
+  .heart { background: linear-gradient(45deg, var(--rose), var(--deep-rose)); }
+  .hug   { background: linear-gradient(45deg, var(--gold), #fb8500); }
+  .kiss  { background: linear-gradient(45deg, #f72585, #b5179e); }
+
+  .float-emoji {
+    position: fixed;
+    font-size: 35px;
+    pointer-events: none;
+    z-index: 999;
+    bottom: -50px;
+    animation: floatUp 3s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) translateX(0) scale(0.8) rotate(0deg); opacity: 1; }
+    50% { transform: translateY(-300px) translateX(30px) scale(1.2) rotate(10deg); opacity: 0.8; }
+    100% { transform: translateY(-600px) translateX(-30px) scale(1.5) rotate(-15deg); opacity: 0; }
+  }
+
+  .note {
+    margin-top: 25px;
+    font-size: 13px;
+    color: var(--deep-rose);
+    font-weight: 600;
+    opacity: 0.8;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    body, #openBtn, .bg-heart { animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="eyebrow">Ek Chhota Sa Surprise</div>
+  <h1>💌 Apke Liye 💌</h1>
+
+  <button id="openBtn" onclick="openSurprise()">Open This 🎵</button>
+
+  <div class="message" id="msg">
+    Jaanu ooo meri jaanu, pyari si gudiya hai na betu 🥺💕<br><br>
+    Mai nahi janey ka apkey paas se, meko bol lijiye jo bolna,
+    mai hamesha apkey paas chipka rahunga 🐥 hehe<br><br>
+    Bcz I love my roooutiii, pyali pyali bby meri 😘<br><br>
+    Aaj apko thoda rest karna hai, thoda pamper hona hai —<br>
+    yeh chocolate, hug, kiss sab apke liye hai 🫶
+  </div>
+
+  <div class="buttons" id="btns">
+    <button class="btn choco" onclick="floatEmoji('🍫')">Chocolate</button>
+    <button class="btn heart" onclick="floatEmoji('❤️')">Love</button>
+    <button class="btn hug" onclick="floatEmoji('🤗')">Hug</button>
+    <button class="btn kiss" onclick="floatEmoji('😘')">Kiss</button>
+  </div>
+
+  <div class="note">Sound on karke rakhna 🎶</div>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// gentle ambient hearts drifting up behind the card
+function spawnAmbientHeart() {
+  const el = document.createElement('div');
+  el.className = 'bg-heart';
+  el.textContent = Math.random() > 0.5 ? '💗' : '💫';
+  el.style.left = Math.random() * 100 + 'vw';
+  const duration = 8 + Math.random() * 6;
+  el.style.animationDuration = duration + 's';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), duration * 1000);
+}
+setInterval(spawnAmbientHeart, 1400);
+
+function openSurprise() {
+  const audio = document.getElementById('bgMusic');
+  audio.volume = 0.5;
+  audio.play().catch(err => console.log('Audio play blocked:', err));
+
+  document.getElementById('openBtn').style.display = 'none';
+  document.getElementById('msg').style.display = 'block';
+  document.getElementById('btns').style.display = 'flex';
+}
+
+function floatEmoji(emoji) {
+  for (let i = 0; i < 8; i++) {
+    const el = document.createElement('div');
+    el.className = 'float-emoji';
+    el.textContent = emoji;
+
+    const startLeft = Math.random() * 90 + 5;
+    el.style.left = startLeft + 'vw';
+
+    const delay = Math.random() * 0.5;
+    el.style.animationDelay = delay + 's';
+
+    const scale = Math.random() * 0.5 + 0.8;
+    el.style.fontSize = (35 * scale) + 'px';
+
+    document.body.appendChild(el);
+
+    setTimeout(() => el.remove(), 3000 + (delay * 1000));
+  }
+}
+</script>
+
+</body>
+</html>
